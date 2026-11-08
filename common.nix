@@ -17,6 +17,7 @@ in
     ./programs/drawio.nix
     ./programs/epdfinfo.nix
     ./programs/git.nix
+    ./programs/rex.nix
     ./programs/starship.nix
     ./programs/zsh.nix
   ];

@@ -18,6 +18,14 @@
   # that changes the drivers derivation (activation warns when it does).
   targets.genericLinux.gpu.enable = true;
 
+  # Personal Rex server as a systemd user service. Lingering is enabled for this
+  # account, so it runs from boot. The Tailscale node is Rex's own (device `rex`,
+  # separate from tailscaled); enroll it once via the link in `rex server status`.
+  services.rex = {
+    enable = true;
+    tailscale.enable = true;
+  };
+
   home.packages = with pkgs; [
     google-chrome
     ticktick
