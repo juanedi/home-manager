@@ -19,11 +19,15 @@
   targets.genericLinux.gpu.enable = true;
 
   # Personal Rex server as a systemd user service. Lingering is enabled for this
-  # account, so it runs from boot. The Tailscale node is Rex's own (device `rex`,
-  # separate from tailscaled); enroll it once via the link in `rex server status`.
+  # account, so it runs from boot. The Tailscale node is Rex's own, separate from
+  # tailscaled; enroll it once via the link in `rex server status`. Changing the
+  # hostname creates a new node that must be enrolled again.
   services.rex = {
     enable = true;
-    tailscale.enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "minisforum-rex";
+    };
   };
 
   home.packages = with pkgs; [
