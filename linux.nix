@@ -1,5 +1,22 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
+let
+  repo = "${config.home.homeDirectory}/.config/home-manager";
+
+  # Repo dirs whose files are linked into $HOME. The links point at the repo
+  # checkout rather than the store so Omarchy migrations can edit them in place.
+  repoLinkedDirs = {
+    "dotfiles/hypr" = ".config/hypr";
+    "dotfiles/app-launchers" = ".local/share/applications";
+  };
+
+  linkRepoDir = src: dst:
+    lib.mapAttrs'
+      (name: _: lib.nameValuePair "${dst}/${name}" {
+        source = config.lib.file.mkOutOfStoreSymlink "${repo}/${src}/${name}";
+      })
+      (lib.filterAttrs (_: type: type == "regular") (builtins.readDir ./${src}));
+in
 {
   imports = [
     ./common.nix
@@ -36,15 +53,5 @@
     (pkgs.writeShellScriptBin "hyprland-workspace-layout-cycle" (builtins.readFile ./scripts/hyprland-workspace-layout-cycle.sh))
   ];
 
-  home.file = {
-    ".local/share/applications" = {
-      source = ./dotfiles/app-launchers;
-      recursive = true;
-    };
-
-    ".config/hypr" = {
-      source = ./dotfiles/hypr;
-      recursive = true;
-    };
-  };
+  home.file = lib.concatMapAttrs linkRepoDir repoLinkedDirs;
 }
