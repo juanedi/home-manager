@@ -36,6 +36,10 @@ home-manager build --flake ~/.config/home-manager#jedi@linux
 
 **`darwin.nix`** — macOS-specific config. Imports `common.nix`, sets `homeDirectory` and `stateVersion`.
 
+## Dotfiles Edited by Omarchy
+
+`dotfiles/hypr` and `dotfiles/app-launchers` are linked with `mkOutOfStoreSymlink` to the repo checkout, not the store (see `repoLinkedDirs` in `linux.nix`). Omarchy migrations write through the links, so their edits show up in `git diff`, and editing these files takes effect without a switch. If a tool replaces a link with a regular file, `hm-adopt` copies it back into the repo so a switch can restore the link.
+
 ## Adding a New Input
 
 1. Add it to `inputs` in `flake.nix`

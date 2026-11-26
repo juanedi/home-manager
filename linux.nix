@@ -51,6 +51,12 @@ in
     google-chrome
     ticktick
     (pkgs.writeShellScriptBin "hyprland-workspace-layout-cycle" (builtins.readFile ./scripts/hyprland-workspace-layout-cycle.sh))
+    (pkgs.writeShellScriptBin "hm-adopt" ''
+      set -euo pipefail
+      repo=${lib.escapeShellArg repo}
+      linked_dirs=(${lib.escapeShellArgs (lib.mapAttrsToList (src: dst: "${src}:${dst}") repoLinkedDirs)})
+      ${builtins.readFile ./scripts/hm-adopt.sh}
+    '')
   ];
 
   home.file = lib.concatMapAttrs linkRepoDir repoLinkedDirs;
