@@ -7,3 +7,4 @@ Terminal=false
 Type=Application
 Icon=/home/jedi/.local/share/applications/icons/Claude.png
 StartupNotify=true
+StartupWMClass=chrome-claude.ai__-Default

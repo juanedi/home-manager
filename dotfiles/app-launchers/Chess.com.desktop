@@ -7,3 +7,4 @@ Terminal=false
 Type=Application
 Icon=/home/jedi/.local/share/applications/icons/Chess.com.png
 StartupNotify=true
+StartupWMClass=chrome-chess.com__play_online-Default
