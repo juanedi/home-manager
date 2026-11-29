@@ -16,6 +16,13 @@ let
         source = config.lib.file.mkOutOfStoreSymlink "${repo}/${src}/${name}";
       })
       (lib.filterAttrs (_: type: type == "regular") (builtins.readDir ./${src}));
+
+  hmAdopt = pkgs.writeShellScriptBin "hm-adopt" ''
+    set -euo pipefail
+    repo=${lib.escapeShellArg repo}
+    linked_dirs=(${lib.escapeShellArgs (lib.mapAttrsToList (src: dst: "${src}:${dst}") repoLinkedDirs)})
+    ${builtins.readFile ./scripts/hm-adopt.sh}
+  '';
 in
 {
   imports = [
@@ -51,13 +58,20 @@ in
     google-chrome
     ticktick
     (pkgs.writeShellScriptBin "hyprland-workspace-layout-cycle" (builtins.readFile ./scripts/hyprland-workspace-layout-cycle.sh))
-    (pkgs.writeShellScriptBin "hm-adopt" ''
-      set -euo pipefail
-      repo=${lib.escapeShellArg repo}
-      linked_dirs=(${lib.escapeShellArgs (lib.mapAttrsToList (src: dst: "${src}:${dst}") repoLinkedDirs)})
-      ${builtins.readFile ./scripts/hm-adopt.sh}
-    '')
+    hmAdopt
   ];
 
-  home.file = lib.concatMapAttrs linkRepoDir repoLinkedDirs;
+  home.file = lib.concatMapAttrs linkRepoDir repoLinkedDirs // {
+    # Omarchy runs this after its migrations, the point where they may have
+    # replaced a link with a plain file. It always exits 0: a failing hook
+    # only prints a line in the update terminal, which is easy to miss.
+    ".config/omarchy/hooks/post-update.d/hm-adopt-check.hook".text = ''
+      if ! unlinked=$(${hmAdopt}/bin/hm-adopt --check); then
+        omarchy-notification-send -u critical "Run hm-adopt" \
+          "These Home Manager links were replaced with plain files:
+      $unlinked" || true
+      fi
+      exit 0
+    '';
+  };
 }

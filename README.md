@@ -29,11 +29,12 @@ repo, the edits show up here.
 1. Run `git diff` to see what Omarchy changed.
 2. Commit the changes you want to keep.
 
-### If a switch fails with "would be clobbered"
+### If you get a "Run hm-adopt" notification
 
 Some Omarchy updates replace one of the links with a regular file. The change
-then doesn't reach the repo, and `make switch` refuses to overwrite the file.
-To fix it:
+then doesn't reach the repo, and `make switch` refuses to overwrite the file
+("would be clobbered"). After each Omarchy update, a hook checks for this and
+sends a notification if it finds any. To fix it:
 
 1. Run `hm-adopt`. It copies those files back into the repo.
 2. Run `git diff` to review what changed.
