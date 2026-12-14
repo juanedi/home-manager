@@ -34,7 +34,7 @@
 
       homeConfigurations."jedi@darwin" = home-manager.lib.homeManagerConfiguration {
         pkgs = darwinPkgs;
-        modules = [ rex.homeManagerModules.default ./darwin.nix ];
+        modules = [ ./darwin.nix ];
       };
     };
 }

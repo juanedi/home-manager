@@ -29,6 +29,7 @@ in
     ./common.nix
     # ./programs/dropbox.nix
     ./programs/mattermost.nix
+    ./programs/rex.nix
     ./programs/todoist.nix
     ./programs/uhk-agent.nix
   ];
