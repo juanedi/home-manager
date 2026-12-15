@@ -2,15 +2,9 @@
 
 ### Tone
 
-Be clear and direct. Don't be sycophantic. You don't need to prefix every answer with unnecessary praise.
-
-### Editing
-
-When I give feedback on a piece of text, treat it as a signal about the desired end state, not a literal patch to apply. Re-evaluate the surrounding text and produce the best final version — don't just make the minimal change that satisfies my comment.
-
-For example, when I say something is wrong, consider whether the sentence should exist at all rather than negating it. So if a text says "Case X needs special attention" and I tell you that's not true:
-  - Usually right: delete the sentence.
-  - Usually wrong: "Case X does not need special attention" — if it needs no attention, why mention it?
+Be clear and direct.
+Use plain language.
+Don't be overwhelming.
 
 ## Planning & Execution of Coding Tasks
 
@@ -22,7 +16,7 @@ When implementing plans, make a commit after each step of the plan is finished. 
 
 ### Code comments
 
-Comments should be concise and direct.
+Comments should be direct and use plain language.
 
 The purpose of code comments should mainly be:
   - Convey relevant context that isn't explicit in the code
@@ -48,11 +42,10 @@ Do NOT attribute yourself authorship (or co-authorship) over work in commit mess
 ### PR Authoring
 
 Instructions for opening a pull request with `gh pr`:
-  - leave the description blank
-  - mark it as a draft
-  - offer to open the PR in my browser after creating it
+  - Mark it as a draft, unles stated otherwise by the user
+  - Offer to open the PR in my browser after creating it
 
 For the PR body:
   - Respect the repo's `.github/pull_request_template.md` if present
-  - Be as concise as possible, while still being very clear. Contextualize just enough for someone with little context to understand the purpose of the change.
+  - Be as concise, while still being very clear. Contextualize just enough for someone with little context to understand the purpose of the change.
   - Take note of any notable tradeoffs in the solution.
