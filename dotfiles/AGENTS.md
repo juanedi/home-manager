@@ -41,11 +41,8 @@ Do NOT attribute yourself authorship (or co-authorship) over work in commit mess
 
 ### PR Authoring
 
-Instructions for opening a pull request with `gh pr`:
-  - Mark it as a draft, unles stated otherwise by the user
-  - Offer to open the PR in my browser after creating it
-
-For the PR body:
   - Respect the repo's `.github/pull_request_template.md` if present
-  - Be as concise, while still being very clear. Contextualize just enough for someone with little context to understand the purpose of the change.
+  - Use plain language and avoid being overwhelming.
+  - Contextualize just enough for someone with little context to understand the purpose of the change.
   - Take note of any notable tradeoffs in the solution.
+  - Offer to open the PR in my browser after creating it
