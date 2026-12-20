@@ -57,6 +57,7 @@ in
     pkgs.elmPackages.elm-language-server
     pkgs.elmPackages.elm-review
     pkgs.fd
+    pkgs.ffmpeg
     pkgs.fswatch
     pkgs.gh
     pkgs.gnupg
